@@ -72,13 +72,16 @@ end
 
 for _, ft in ipairs(stacks.biome) do
   merge(ft, {
-    format = { "biome", "prettier", stop_after_first = true },
+    format = { "oxfmt", "biome", "prettier", stop_after_first = true },
     parser = langs[ft] and langs[ft].parser or ft,
   })
 end
 
 for _, ft in ipairs(stacks.prettier) do
-  merge(ft, { format = { "prettier" }, parser = langs[ft] and langs[ft].parser or ft })
+  merge(ft, {
+    format = { "oxfmt", "prettier", stop_after_first = true },
+    parser = langs[ft] and langs[ft].parser or ft,
+  })
 end
 
 for _, ft in ipairs(stacks.vtsls) do
